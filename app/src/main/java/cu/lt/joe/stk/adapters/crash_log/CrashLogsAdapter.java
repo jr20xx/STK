@@ -10,9 +10,11 @@ import androidx.transition.ChangeBounds;
 import androidx.transition.Fade;
 import androidx.transition.TransitionManager;
 import androidx.transition.TransitionSet;
+import com.google.android.material.bottomsheet.BottomSheetDialog;
 import java.util.ArrayList;
 import cu.lt.joe.stk.R;
 import cu.lt.joe.stk.databinding.CrashLogItemLayoutBinding;
+import cu.lt.joe.stk.databinding.CrashLogViewerLayoutBinding;
 import cu.lt.joe.stk.objects.crash_log.CrashLog;
 import cu.lt.joe.stk.objects.crash_log.CrashLogItemOption;
 import cu.lt.joe.stk.utils.Utils;
@@ -92,7 +94,13 @@ public class CrashLogsAdapter extends RecyclerView.Adapter<RecyclerView.ViewHold
             });
 
             ArrayList<CrashLogItemOption> crashLogItemOptions = new ArrayList<>();
-            crashLogItemOptions.add(new CrashLogItemOption(R.drawable.ic_read_full_log, context.getString(R.string.crash_log_option_read_full_record_label), null));
+            crashLogItemOptions.add(new CrashLogItemOption(R.drawable.ic_read_full_log, context.getString(R.string.crash_log_option_read_full_record_label), v -> {
+                BottomSheetDialog bsd = new BottomSheetDialog(context);
+                CrashLogViewerLayoutBinding dialogViewBinding = CrashLogViewerLayoutBinding.inflate(LayoutInflater.from(context));
+                dialogViewBinding.setCrashLog(crashLog);
+                bsd.setContentView(dialogViewBinding.getRoot());
+                bsd.show();
+            }));
             crashLogItemOptions.add(new CrashLogItemOption(R.drawable.ic_copy, context.getString(R.string.crash_log_option_copy_record_label), v -> Utils.copyToClipboard(context, crashLog.getTitle(), crashLog.getBody())));
             crashLogItemOptions.add(new CrashLogItemOption(R.drawable.ic_delete, context.getString(R.string.crash_log_option_remove_record_label), null));
 
