@@ -108,8 +108,8 @@ public class CrashLogsAdapter extends RecyclerView.Adapter<RecyclerView.ViewHold
                     }
                 });
                 new MaterialAlertDialogBuilder(context)
-                        .setTitle("Eliminar registro")
-                        .setMessage("¿Está seguro de que desea eliminar este registro de error? Si continúa, el registro seleccionado se eliminará permanentemente")
+                        .setTitle(R.string.crash_log_option_remove_record_label)
+                        .setMessage(R.string.crash_log_removal_dialog_message)
                         .setPositiveButton(android.R.string.ok, (dialog, which) -> logsDatabaseHandler.deleteLog(crashLog))
                         .setNegativeButton(android.R.string.cancel, null)
                         .show();
