@@ -5,15 +5,15 @@ import androidx.databinding.ObservableBoolean;
 public class CrashLog
 {
     private final long ID;
-    private final String title, body, formattedTimestamp;
+    private final String title, body, formattedTime;
     private final ObservableBoolean isSelected = new ObservableBoolean(false);
 
-    public CrashLog(long ID, String title, String body, String formattedTimestamp)
+    public CrashLog(long ID, String title, String body, String formattedTime)
     {
         this.ID = ID;
         this.title = title;
         this.body = body;
-        this.formattedTimestamp = formattedTimestamp;
+        this.formattedTime = formattedTime;
     }
 
     public long getID()
@@ -31,9 +31,9 @@ public class CrashLog
         return body;
     }
 
-    public String getFormattedTimestamp()
+    public String getFormattedTime()
     {
-        return formattedTimestamp;
+        return formattedTime;
     }
 
     public ObservableBoolean isSelected()
