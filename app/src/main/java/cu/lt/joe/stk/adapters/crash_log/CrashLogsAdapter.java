@@ -11,10 +11,13 @@ import androidx.transition.Fade;
 import androidx.transition.TransitionManager;
 import androidx.transition.TransitionSet;
 import com.google.android.material.bottomsheet.BottomSheetDialog;
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import java.util.ArrayList;
 import cu.lt.joe.stk.R;
+import cu.lt.joe.stk.databases.CrashLogsDatabaseHandler;
 import cu.lt.joe.stk.databinding.CrashLogItemLayoutBinding;
 import cu.lt.joe.stk.databinding.CrashLogViewerLayoutBinding;
+import cu.lt.joe.stk.interfaces.OnCrashLogItemTransactionListener;
 import cu.lt.joe.stk.objects.crash_log.CrashLog;
 import cu.lt.joe.stk.objects.crash_log.CrashLogItemOption;
 import cu.lt.joe.stk.utils.Utils;
@@ -28,19 +31,6 @@ public class CrashLogsAdapter extends RecyclerView.Adapter<RecyclerView.ViewHold
     {
         this.context = context;
         this.crashLogsArrayList = crashLogsArrayList;
-    }
-
-    public void removeCrashLog(int index)
-    {
-        crashLogsArrayList.remove(index);
-        notifyItemRemoved(index);
-    }
-
-    public void removeCrashLog(CrashLog crashLog)
-    {
-        int position = crashLogsArrayList.indexOf(crashLog);
-        crashLogsArrayList.remove(crashLog);
-        notifyItemRemoved(position);
     }
 
     @NonNull
@@ -102,10 +92,30 @@ public class CrashLogsAdapter extends RecyclerView.Adapter<RecyclerView.ViewHold
                 bsd.show();
             }));
             crashLogItemOptions.add(new CrashLogItemOption(R.drawable.ic_copy, context.getString(R.string.crash_log_option_copy_record_label), v -> Utils.copyToClipboard(context, crashLog.getTitle(), crashLog.getBody())));
-            crashLogItemOptions.add(new CrashLogItemOption(R.drawable.ic_delete, context.getString(R.string.crash_log_option_remove_record_label), null));
+            crashLogItemOptions.add(new CrashLogItemOption(R.drawable.ic_delete, context.getString(R.string.crash_log_option_remove_record_label), v -> {
+                CrashLogsDatabaseHandler logsDatabaseHandler = new CrashLogsDatabaseHandler(context);
+                logsDatabaseHandler.setOnLogItemTransactionListener(new OnCrashLogItemTransactionListener()
+                {
+                    @Override
+                    public void onCrashLogItemAdded()
+                    {
+                    }
+
+                    @Override
+                    public void onCrashLogItemDeleted(CrashLog crashLog)
+                    {
+                        notifyItemRemoved(index);
+                    }
+                });
+                new MaterialAlertDialogBuilder(context)
+                        .setTitle("Eliminar registro")
+                        .setMessage("¿Está seguro de que desea eliminar este registro de error? Si continúa, el registro seleccionado se eliminará permanentemente")
+                        .setPositiveButton(android.R.string.ok, (dialog, which) -> logsDatabaseHandler.deleteLog(crashLog))
+                        .setNegativeButton(android.R.string.cancel, null)
+                        .show();
+            }));
 
             itemViewBinding.crashLogOptionsRecycler.setAdapter(new CrashLogItemOptionAdapter(context, crashLogItemOptions));
-
             itemViewBinding.executePendingBindings();
         }
     }
