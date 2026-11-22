@@ -12,8 +12,8 @@ import cu.lt.joe.stk.utils.Utils;
 
 public class CrashLogsGroupsAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder>
 {
-    private Context context;
-    private ArrayList<CrashLogsGroup> crashLogsGroups;
+    private final Context context;
+    private final ArrayList<CrashLogsGroup> crashLogsGroups;
 
     public CrashLogsGroupsAdapter(Context context, ArrayList<CrashLogsGroup> crashLogsGroups)
     {
