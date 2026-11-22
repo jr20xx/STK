@@ -34,6 +34,6 @@ public class AppCore extends Application
         PrintWriter printWriter = new PrintWriter(result);
         for (Throwable iterableThrowable = throwable; iterableThrowable != null; iterableThrowable = iterableThrowable.getCause())
             iterableThrowable.printStackTrace(printWriter);
-        return new CrashLog(-1, throwable.getClass().getSimpleName(), result.toString(), null);
+        return new CrashLog(-1, throwable.getClass().getSimpleName(), result.toString(), null, null);
     }
 }

@@ -93,7 +93,7 @@ public class CrashLogsDatabaseHandler extends SQLiteOpenHelper
                 crashLogsGroup = new CrashLogsGroup(currentFormattedDate, logs);
                 crashLogsGroups.add(crashLogsGroup);
             }
-            logs.add(new CrashLog(cursor.getLong(idRowIndex), cursor.getString(errorTitleRowIndex), cursor.getString(errorMessageRowIndex), new SimpleDateFormat("hh:mm:ss a", Locale.getDefault()).format(new Date(currentTimestamp))));
+            logs.add(new CrashLog(cursor.getLong(idRowIndex), cursor.getString(errorTitleRowIndex), cursor.getString(errorMessageRowIndex), currentFormattedDate, new SimpleDateFormat("hh:mm:ss a", Locale.getDefault()).format(new Date(currentTimestamp))));
             previousFormattedDate = currentFormattedDate;
         }
         cursor.close();
