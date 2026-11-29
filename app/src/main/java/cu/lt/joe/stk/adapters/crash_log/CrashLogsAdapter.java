@@ -237,7 +237,9 @@ public class CrashLogsAdapter extends RecyclerView.Adapter<RecyclerView.ViewHold
                     @Override
                     public void onAnimationEnd(Animator animation)
                     {
-                        if (!isSelected)
+                        if (isSelected)
+                            itemViewBinding.getRoot().requestFocus();
+                        else
                             container.setVisibility(View.GONE);
                         containerLayoutParams.height = ViewGroup.LayoutParams.WRAP_CONTENT;
                         container.requestLayout();
