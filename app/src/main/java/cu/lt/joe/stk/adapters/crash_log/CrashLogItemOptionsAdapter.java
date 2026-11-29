@@ -6,16 +6,16 @@ import android.view.ViewGroup;
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 import java.util.ArrayList;
-import cu.lt.joe.stk.databinding.CrashLogItemOptionLayoutBinding;
+import cu.lt.joe.stk.databinding.CrashLogListItemOptionLayoutBinding;
 import cu.lt.joe.stk.objects.crash_log.CrashLogItemOption;
 import cu.lt.joe.stk.utils.Utils;
 
-public class CrashLogItemOptionAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder>
+public class CrashLogItemOptionsAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder>
 {
     private final Context context;
     private final ArrayList<CrashLogItemOption> crashLogsOptionsArrayList;
 
-    public CrashLogItemOptionAdapter(Context context, ArrayList<CrashLogItemOption> crashLogsOptionsArrayList)
+    public CrashLogItemOptionsAdapter(Context context, ArrayList<CrashLogItemOption> crashLogsOptionsArrayList)
     {
         this.context = context;
         this.crashLogsOptionsArrayList = crashLogsOptionsArrayList;
@@ -25,7 +25,7 @@ public class CrashLogItemOptionAdapter extends RecyclerView.Adapter<RecyclerView
     @Override
     public RecyclerView.ViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType)
     {
-        return new CrashLogOptionItemViewHolder(CrashLogItemOptionLayoutBinding.inflate(LayoutInflater.from(context), parent, false));
+        return new CrashLogOptionItemViewHolder(CrashLogListItemOptionLayoutBinding.inflate(LayoutInflater.from(context), parent, false));
     }
 
     @Override
@@ -42,9 +42,9 @@ public class CrashLogItemOptionAdapter extends RecyclerView.Adapter<RecyclerView
 
     private class CrashLogOptionItemViewHolder extends RecyclerView.ViewHolder
     {
-        private final CrashLogItemOptionLayoutBinding itemViewBinding;
+        private final CrashLogListItemOptionLayoutBinding itemViewBinding;
 
-        public CrashLogOptionItemViewHolder(CrashLogItemOptionLayoutBinding itemViewBinding)
+        public CrashLogOptionItemViewHolder(CrashLogListItemOptionLayoutBinding itemViewBinding)
         {
             super(itemViewBinding.getRoot());
             this.itemViewBinding = itemViewBinding;

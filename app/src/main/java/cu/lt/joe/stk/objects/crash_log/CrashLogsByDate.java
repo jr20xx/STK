@@ -2,12 +2,12 @@ package cu.lt.joe.stk.objects.crash_log;
 
 import java.util.ArrayList;
 
-public class CrashLogsGroup
+public class CrashLogsByDate
 {
     private final String formattedDate;
-    private final ArrayList<CrashLog> crashLogs;
+    private final ArrayList<CrashLogItem> crashLogs;
 
-    public CrashLogsGroup(String formattedDate, ArrayList<CrashLog> crashLogs)
+    public CrashLogsByDate(String formattedDate, ArrayList<CrashLogItem> crashLogs)
     {
         this.formattedDate = formattedDate;
         this.crashLogs = crashLogs;
@@ -18,7 +18,7 @@ public class CrashLogsGroup
         return formattedDate;
     }
 
-    public ArrayList<CrashLog> getCrashLogs()
+    public ArrayList<CrashLogItem> getCrashLogs()
     {
         return crashLogs;
     }

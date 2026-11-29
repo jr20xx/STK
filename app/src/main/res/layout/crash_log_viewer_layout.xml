@@ -7,7 +7,7 @@
 
         <variable
             name="crashLog"
-            type="cu.lt.joe.stk.objects.crash_log.CrashLog" />
+            type="cu.lt.joe.stk.objects.crash_log.CrashLogItem" />
     </data>
 
     <LinearLayout

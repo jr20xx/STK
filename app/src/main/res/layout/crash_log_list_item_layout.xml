@@ -9,10 +9,11 @@
 
         <variable
             name="crashLog"
-            type="cu.lt.joe.stk.objects.crash_log.CrashLog" />
+            type="cu.lt.joe.stk.objects.crash_log.CrashLogItem" />
     </data>
 
     <com.google.android.material.card.MaterialCardView
+        android:id="@+id/crash_log_item_container_card"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:clickable="true"
@@ -68,7 +69,7 @@
                     android:layout_below="@id/crash_log_title_tv"
                     android:layout_toEndOf="@id/crash_log_icon_iv"
                     android:singleLine="true"
-                    android:text="@{crashLog.body}"
+                    android:text="@{crashLog.shortenedBody}"
                     android:textAppearance="@style/TextAppearance.Material3.BodyMedium" />
             </RelativeLayout>
 
@@ -77,7 +78,6 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="10dp"
-                android:visibility="@{crashLog.selected ? View.VISIBLE : View.GONE}"
                 app:cardBackgroundColor="?attr/colorSurfaceContainerHighest"
                 app:cardCornerRadius="12dp"
                 app:cardElevation="0dp"

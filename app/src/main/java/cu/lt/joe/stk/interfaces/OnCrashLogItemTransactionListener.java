@@ -1,10 +1,10 @@
 package cu.lt.joe.stk.interfaces;
 
-import cu.lt.joe.stk.objects.crash_log.CrashLog;
+import cu.lt.joe.stk.objects.crash_log.CrashLogItem;
 
 public interface OnCrashLogItemTransactionListener
 {
     void onCrashLogItemAdded();
 
-    void onCrashLogItemDeleted(CrashLog crashLog);
+    void onCrashLogItemDeleted(CrashLogItem crashLog);
 }

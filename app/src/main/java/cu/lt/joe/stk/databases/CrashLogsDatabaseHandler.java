@@ -13,8 +13,8 @@ import java.util.Locale;
 import cu.lt.joe.stk.Constants;
 import cu.lt.joe.stk.R;
 import cu.lt.joe.stk.interfaces.OnCrashLogItemTransactionListener;
-import cu.lt.joe.stk.objects.crash_log.CrashLog;
-import cu.lt.joe.stk.objects.crash_log.CrashLogsGroup;
+import cu.lt.joe.stk.objects.crash_log.CrashLogItem;
+import cu.lt.joe.stk.objects.crash_log.CrashLogsByDate;
 
 public class CrashLogsDatabaseHandler extends SQLiteOpenHelper
 {
@@ -61,7 +61,7 @@ public class CrashLogsDatabaseHandler extends SQLiteOpenHelper
             onCrashLogItemTransactionListener.onCrashLogItemAdded();
     }
 
-    public void deleteLog(CrashLog item)
+    public void deleteLog(CrashLogItem item)
     {
         SQLiteDatabase db = this.getWritableDatabase();
         if (db.delete(CRASH_LOGS_TABLE, TABLE_ID_ROW + "=" + item.getID(), null) > 0 && onCrashLogItemTransactionListener != null)
@@ -69,7 +69,7 @@ public class CrashLogsDatabaseHandler extends SQLiteOpenHelper
         db.close();
     }
 
-    public ArrayList<CrashLogsGroup> getCrashLogsGroups()
+    public ArrayList<CrashLogsByDate> getCrashLogsGroups()
     {
         SQLiteDatabase db = this.getReadableDatabase();
         Cursor cursor = db.rawQuery("SELECT * FROM " + CRASH_LOGS_TABLE + " ORDER BY " + TABLE_TIMESTAMP_ROW + " DESC;", null);
@@ -79,9 +79,9 @@ public class CrashLogsDatabaseHandler extends SQLiteOpenHelper
         int errorMessageRowIndex = cursor.getColumnIndex(TABLE_ERROR_MESSAGE_ROW);
         int timestampRowIndex = cursor.getColumnIndex(TABLE_TIMESTAMP_ROW);
 
-        ArrayList<CrashLogsGroup> crashLogsGroups = new ArrayList<>();
-        ArrayList<CrashLog> logs = new ArrayList<>();
-        CrashLogsGroup crashLogsGroup;
+        ArrayList<CrashLogsByDate> crashLogsByDates = new ArrayList<>();
+        ArrayList<CrashLogItem> logs = new ArrayList<>();
+        CrashLogsByDate crashLogsByDate;
         String previousFormattedDate = "";
         for (cursor.moveToFirst(); !cursor.isAfterLast(); cursor.moveToNext())
         {
@@ -90,14 +90,14 @@ public class CrashLogsDatabaseHandler extends SQLiteOpenHelper
             if (!currentFormattedDate.equals(previousFormattedDate))
             {
                 logs = new ArrayList<>();
-                crashLogsGroup = new CrashLogsGroup(currentFormattedDate, logs);
-                crashLogsGroups.add(crashLogsGroup);
+                crashLogsByDate = new CrashLogsByDate(currentFormattedDate, logs);
+                crashLogsByDates.add(crashLogsByDate);
             }
-            logs.add(new CrashLog(cursor.getLong(idRowIndex), cursor.getString(errorTitleRowIndex), cursor.getString(errorMessageRowIndex), currentFormattedDate, new SimpleDateFormat("hh:mm:ss a", Locale.getDefault()).format(new Date(currentTimestamp))));
+            logs.add(new CrashLogItem(cursor.getLong(idRowIndex), cursor.getString(errorTitleRowIndex), cursor.getString(errorMessageRowIndex), currentFormattedDate, new SimpleDateFormat("hh:mm:ss a", Locale.getDefault()).format(new Date(currentTimestamp))));
             previousFormattedDate = currentFormattedDate;
         }
         cursor.close();
-        return crashLogsGroups;
+        return crashLogsByDates;
     }
 
     public void setOnLogItemTransactionListener(OnCrashLogItemTransactionListener onCrashLogItemTransactionListener)
