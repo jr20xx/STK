@@ -18,7 +18,8 @@ public class USSDAccessibilityService extends AccessibilityService
     {
         final String TERMINATED_DATA_PACKET_CONTENT_MESSAGE = "Ud debe adquirir una oferta",
                 TERMINATED_SMS_PACKET_CONTENT_MESSAGE = "Usted debe adquirir un plan de SMS",
-                TERMINATED_VOICE_PACKET_CONTENT_MESSAGE = "Usted debe adquirir un plan de minutos";
+                TERMINATED_VOICE_PACKET_CONTENT_MESSAGE = "Usted debe adquirir un plan de minutos",
+                AVAILABLE_RESOURCES_RESPONSE_STARTING = "USTED DISPONE DE";
 
         SharedPreferences sharp = PreferenceManager.getDefaultSharedPreferences(this);
         SharedPreferences.Editor spEditor = sharp.edit();
@@ -60,10 +61,12 @@ public class USSDAccessibilityService extends AccessibilityService
                             i++;
                             break;
                         case "SMS":
-                            spEditor.putString(Constants.LAST_KNOWN_MESSAGES_COUNT, wordsFromMessage[i - 1]).apply();
+                            if (responseMessage.startsWith(AVAILABLE_RESOURCES_RESPONSE_STARTING))
+                                spEditor.putString(Constants.LAST_KNOWN_MESSAGES_COUNT, wordsFromMessage[i - 1]).apply();
                             break;
                         case "MIN":
-                            spEditor.putString(Constants.LAST_KNOWN_MINUTES_COUNT, wordsFromMessage[i - 1]).apply();
+                            if (responseMessage.startsWith(AVAILABLE_RESOURCES_RESPONSE_STARTING))
+                                spEditor.putString(Constants.LAST_KNOWN_MINUTES_COUNT, wordsFromMessage[i - 1]).apply();
                             break;
                     }
                 }
