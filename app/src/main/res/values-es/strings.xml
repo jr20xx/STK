@@ -63,9 +63,12 @@
     <string name="transfer_cents_dialog_title">Monto con centavos</string>
     <string name="transfer_cents_dialog_message">Debido a restricciones que impiden la transferencia de saldo con centavos directamente desde aplicaciones de terceros, se ignorará la cantidad especificada y deberá introducirla cuando ETECSA le solicite el monto a transferir</string>
 
-    <string name="calls_section_header">Llamadas</string>
-    <string name="private_number_label">Número privado</string>
-    <string name="reverted_call_label">Cobro revertido</string>
+    <string name="call_button_label">Llamar</string>
+    <string name="private_number_label">Llamar ocultando su número</string>
+    <string name="reverted_call_label">Llamar con cobro revertido</string>
+    <string name="phone_number_label">Número de teléfono</string>
+    <string name="phone_number_length_error_label">El número debe tener 8 dígitos</string>
+    <string name="phone_number_starting_error_label">El número debe empezar con 5 o 6</string>
 
     <string name="consults_section_header">Consultas</string>
 

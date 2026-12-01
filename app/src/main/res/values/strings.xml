@@ -70,9 +70,12 @@
     <string name="transfer_cents_dialog_title">Balance with cents</string>
     <string name="transfer_cents_dialog_message">Due to restrictions that don\'t make possible transferring balance with cents directly from third-party apps, the specified amount will be ignored and you should input it when ETECSA requests you the amount to transfer</string>
 
-    <string name="calls_section_header">Calls</string>
-    <string name="private_number_label">Private number</string>
-    <string name="reverted_call_label">Reverted call</string>
+    <string name="call_button_label">Call</string>
+    <string name="private_number_label">Dial as private number</string>
+    <string name="reverted_call_label">Dial with reverse charge</string>
+    <string name="phone_number_label">Phone number</string>
+    <string name="phone_number_length_error_label">The number to dial must have 8 digits</string>
+    <string name="phone_number_starting_error_label">The number to dial must start with 5 or 6</string>
 
     <string name="consults_section_header">Consults</string>
 

@@ -109,4 +109,16 @@ public class Utils
             textInputLayout.setErrorEnabled(false);
         }
     }
+
+    public static void setErrorOnTextInputLayouts(String error, TextInputLayout... textInputLayouts)
+    {
+        for (TextInputLayout textInputLayout : textInputLayouts)
+            textInputLayout.setError(error);
+    }
+
+    public static void clearTextInputLayouts(TextInputLayout... textInputLayouts)
+    {
+        for (TextInputLayout textInputLayout : textInputLayouts)
+            textInputLayout.getEditText().setText(null);
+    }
 }

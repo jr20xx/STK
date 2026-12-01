@@ -44,7 +44,11 @@ public class MainFragment extends Fragment
             TRANSFER_BALANCE_VIEW_TAG = "SAVED_TRANSFER_BALANCE_VIEW", SCROLL_POSITION_SAVE_TAG = "SAVED_SCROLL_POSITION";
     private View triggerView;
     private MainFragmentBinding binding;
-    private final ActivityResultLauncher<ScanOptions> voucherActivationCodeBarcodeScanner = registerForActivityResult(new ScanContract(),
+    private SharedPreferences sharp;
+    private boolean isFormattingVoucherCode;
+    private SharedPreferences.OnSharedPreferenceChangeListener sharedPreferenceChangeListener;
+
+    private ActivityResultLauncher<ScanOptions> voucherActivationCodeBarcodeScanner = registerForActivityResult(new ScanContract(),
             result ->
             {
                 String obtainedContents = result.getContents();
@@ -65,8 +69,7 @@ public class MainFragment extends Fragment
                     }
                 }
             });
-    private SharedPreferences sharp;
-    private final ActivityResultLauncher<Intent> contactPickerResultLauncher = registerForActivityResult(
+    private ActivityResultLauncher<Intent> contactPickerResultLauncher = registerForActivityResult(
             new ActivityResultContracts.StartActivityForResult(),
             result ->
             {
@@ -88,14 +91,13 @@ public class MainFragment extends Fragment
                             {
                                 if (triggerView != null)
                                 {
-                                    if (triggerView.equals(binding.privateCallCard))
-                                        Utils.performCallFromFragment(this, Uri.parse("tel:" + Uri.encode("#") + "31" + Uri.encode("#") + numberAsString));
-                                    else if (triggerView.equals(binding.revertedCallCard))
-                                        Utils.performCallFromFragment(this, Uri.parse("tel:" +
-                                                Constants.REVERTED_CALL_PREFIXES_ARRAY[sharp.getInt(Constants.REVERTED_CALL_PREFIX_INDEX, 0)] +
-                                                numberAsString));
-                                    else
+                                    int viewIdToFind = com.google.android.material.R.id.text_input_end_icon;
+                                    if (triggerView.equals(binding.transferPhoneNumberInputText.findViewById(viewIdToFind)))
                                         binding.transferPhoneNumberInputText.getEditText().setText(numberAsString);
+                                    else if (triggerView.equals(binding.privateNumberInputText.findViewById(viewIdToFind)))
+                                        binding.privateNumberInputText.getEditText().setText(numberAsString);
+                                    else if (triggerView.equals(binding.revertedCallInputText.findViewById(viewIdToFind)))
+                                        binding.revertedCallInputText.getEditText().setText(numberAsString);
                                 }
                             }
                         }
@@ -107,8 +109,6 @@ public class MainFragment extends Fragment
                 }
             }
     );
-    private boolean isFormattingVoucherCode;
-    private SharedPreferences.OnSharedPreferenceChangeListener sharedPreferenceChangeListener;
 
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState)
@@ -160,11 +160,14 @@ public class MainFragment extends Fragment
                 voucherActivationCodeBarcodeScanner.launch(new ScanOptions()
                         .setCaptureActivity(VoucherCodeScannerActivity.class)
                         .setBeepEnabled(false).setDesiredBarcodeFormats(ScanOptions.QR_CODE)));
-        binding.transferPhoneNumberInputText.setEndIconOnClickListener(v ->
-        {
+        View.OnClickListener launchContactPickerOnClickListener = v -> {
             triggerView = v;
             launchContactPicker();
-        });
+        };
+        binding.transferPhoneNumberInputText.setEndIconOnClickListener(launchContactPickerOnClickListener);
+        binding.privateNumberInputText.setEndIconOnClickListener(launchContactPickerOnClickListener);
+        binding.revertedCallInputText.setEndIconOnClickListener(launchContactPickerOnClickListener);
+
         Objects.requireNonNull(binding.voucherCodeInputText.getEditText()).addTextChangedListener(new TextWatcher()
         {
             @Override
@@ -186,7 +189,7 @@ public class MainFragment extends Fragment
                     if (!isFormattingVoucherCode)
                     {
                         isFormattingVoucherCode = true;
-                        String codeWithNoSpaces = s.toString().replaceAll(" ", "");
+                        String codeWithNoSpaces = s.toString().replace(" ", "");
                         StringBuilder formattedCodeBuilder = new StringBuilder();
                         for (int i = 0; i < codeWithNoSpaces.length(); i++)
                         {
@@ -219,7 +222,7 @@ public class MainFragment extends Fragment
                 Utils.clearErrorsOnTextInputLayouts(binding.transferPhoneNumberInputText);
             }
         });
-        binding.transferPasswordInputText.getEditText().addTextChangedListener(new TextWatcher()
+        Objects.requireNonNull(binding.transferPasswordInputText.getEditText()).addTextChangedListener(new TextWatcher()
         {
             @Override
             public void beforeTextChanged(CharSequence s, int start, int count, int after)
@@ -255,6 +258,42 @@ public class MainFragment extends Fragment
                 Utils.clearErrorsOnTextInputLayouts(binding.transferBalanceInputText);
             }
         });
+        Objects.requireNonNull(binding.privateNumberInputText.getEditText()).addTextChangedListener(new TextWatcher()
+        {
+            @Override
+            public void afterTextChanged(Editable s)
+            {
+            }
+
+            @Override
+            public void beforeTextChanged(CharSequence s, int start, int count, int after)
+            {
+            }
+
+            @Override
+            public void onTextChanged(CharSequence s, int start, int before, int count)
+            {
+                Utils.clearErrorsOnTextInputLayouts(binding.privateNumberInputText);
+            }
+        });
+        Objects.requireNonNull(binding.revertedCallInputText.getEditText()).addTextChangedListener(new TextWatcher()
+        {
+            @Override
+            public void afterTextChanged(Editable s)
+            {
+            }
+
+            @Override
+            public void beforeTextChanged(CharSequence s, int start, int count, int after)
+            {
+            }
+
+            @Override
+            public void onTextChanged(CharSequence s, int start, int before, int count)
+            {
+                Utils.clearErrorsOnTextInputLayouts(binding.revertedCallInputText);
+            }
+        });
 
         getChildFragmentManager().setFragmentResultListener(
                 TransferCentsWarningDialogFragment.DIALOG_REQUEST_KEY,
@@ -264,7 +303,7 @@ public class MainFragment extends Fragment
                         if (bundle.getBoolean(TransferCentsWarningDialogFragment.RESULT_KEY, false))
                         {
                             Utils.performCallFromFragment(this, Uri.parse("tel:*234*1*" + binding.transferPhoneNumberInputText.getEditText().getText().toString() + "*" + binding.transferPasswordInputText.getEditText().getText().toString() + Uri.encode("#")));
-                            cleanTransferFields();
+                            Utils.clearTextInputLayouts(binding.transferPhoneNumberInputText, binding.transferPasswordInputText, binding.transferBalanceInputText);
                         }
                     }
                 }
@@ -315,10 +354,33 @@ public class MainFragment extends Fragment
                         else
                         {
                             Utils.performCallFromFragment(this, Uri.parse("tel:*234*1*" + receiverNumber + "*" + passwordCode + "*" + balanceAmount + Uri.encode("#")));
-                            cleanTransferFields();
+                            Utils.clearTextInputLayouts(binding.transferPhoneNumberInputText, binding.transferPasswordInputText, binding.transferBalanceInputText);
                         }
                     }
                 }
+            }
+        }
+        else if (v.equals(binding.privateNumberCallButton) || v.equals(binding.revertedCallButton))
+        {
+            String numberToDial = v.equals(binding.privateNumberCallButton)
+                    ? binding.privateNumberInputText.getEditText().getText().toString()
+                    : binding.revertedCallInputText.getEditText().getText().toString();
+            if (numberToDial.isBlank() || numberToDial.length() < 8)
+                Utils.setErrorOnTextInputLayouts(getString(R.string.phone_number_length_error_label),
+                        v.equals(binding.privateNumberCallButton) ? binding.privateNumberInputText : binding.revertedCallInputText);
+            else if (numberToDial.charAt(0) != '5' && numberToDial.charAt(0) != '6')
+                Utils.setErrorOnTextInputLayouts(getString(R.string.phone_number_starting_error_label),
+                        v.equals(binding.privateNumberCallButton) ? binding.privateNumberInputText : binding.revertedCallInputText);
+            else
+            {
+                Utils.clearErrorsOnTextInputLayouts(v.equals(binding.privateNumberCallButton) ? binding.privateNumberInputText : binding.revertedCallInputText);
+                Utils.performCallFromFragment(this, v.equals(binding.privateNumberCallButton)
+                        ? Uri.parse("tel:" + Uri.encode("#") + "31" + Uri.encode("#") + numberToDial)
+                        : Uri.parse("tel:" +
+                        Constants.REVERTED_CALL_PREFIXES_ARRAY[sharp.getInt(Constants.REVERTED_CALL_PREFIX_INDEX, 0)] +
+                        numberToDial));
+                Utils.clearTextInputLayouts(v.equals(binding.privateNumberCallButton)
+                        ? binding.privateNumberInputText : binding.revertedCallInputText);
             }
         }
         else if (v.equals(binding.balanceLoan25Btn))
@@ -327,11 +389,6 @@ public class MainFragment extends Fragment
             Utils.performCallFromFragment(this, Uri.parse("tel:*234*3*1*50*1" + Uri.encode("#")));
         else if (v.equals(binding.balanceLoanCheckBtn))
             Utils.performCallFromFragment(this, Uri.parse("tel:*222*233" + Uri.encode("#")));
-        else if (v.equals(binding.privateCallCard) || v.equals(binding.revertedCallCard))
-        {
-            triggerView = v;
-            launchContactPicker();
-        }
         else if (v.equals(binding.transferPasswordChangeButton))
             new TransferPasswordChangeDialogFragment().show(getChildFragmentManager(), null);
     }
@@ -339,13 +396,6 @@ public class MainFragment extends Fragment
     private void launchContactPicker()
     {
         contactPickerResultLauncher.launch(new Intent(Intent.ACTION_PICK).setType(ContactsContract.CommonDataKinds.Phone.CONTENT_TYPE));
-    }
-
-    private void cleanTransferFields()
-    {
-        binding.transferPhoneNumberInputText.getEditText().setText(null);
-        binding.transferPasswordInputText.getEditText().setText(null);
-        binding.transferBalanceInputText.getEditText().setText(null);
     }
 
     @Override
