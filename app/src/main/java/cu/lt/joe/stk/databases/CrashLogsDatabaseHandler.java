@@ -25,8 +25,8 @@ public class CrashLogsDatabaseHandler extends SQLiteOpenHelper
             TABLE_ERROR_MESSAGE_ROW = "error_message",
             TABLE_TIMESTAMP_ROW = "timestamp";
     private static final int DATABASE_VERSION = 1;
+    private final Context context;
     private OnCrashLogItemTransactionListener onCrashLogItemTransactionListener;
-    private Context context;
 
     public CrashLogsDatabaseHandler(Context context)
     {
