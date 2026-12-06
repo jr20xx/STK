@@ -172,8 +172,18 @@ public class CrashLogsAdapter extends RecyclerView.Adapter<RecyclerView.ViewHold
                         {
                             crashLogsWithDates.remove(actualIndex);
                             notifyItemRemoved(actualIndex);
-                            if (isLast)
-                                notifyItemChanged(actualIndex - 1);
+                            int previousIndex = actualIndex - 1;
+                            if (isFirst && isLast)
+                            {
+                                crashLogsWithDates.remove(previousIndex);
+                                notifyItemRemoved(previousIndex);
+                                if (!crashLogsWithDates.isEmpty() && previousIndex > 0)
+                                    notifyItemChanged(previousIndex - 1);
+                            }
+                            else if (isLast)
+                                notifyItemChanged(previousIndex);
+                            else if (isFirst)
+                                notifyItemChanged(actualIndex);
                         }
                     }
                 });
