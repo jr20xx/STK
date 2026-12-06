@@ -21,14 +21,17 @@ public class SecondaryActivity extends BaseActivity
 
         int titleId = getIntent().getIntExtra(Intent.EXTRA_TITLE, R.string.app_name);
         binding.secondaryActivityTitleTv.setText(titleId);
-        if (titleId == R.string.settings_fragment_title)
-            getSupportFragmentManager().beginTransaction()
-                    .replace(binding.secondaryActivityFrameLayout.getId(), new SettingsFragment())
-                    .commit();
-        else if (titleId == R.string.crash_logs_fragment_title)
-            getSupportFragmentManager().beginTransaction()
-                    .replace(binding.secondaryActivityFrameLayout.getId(), new CrashLogsViewerFragment())
-                    .commit();
-        else finish();
+        if (savedInstanceState == null)
+        {
+            if (titleId == R.string.settings_fragment_title)
+                getSupportFragmentManager().beginTransaction()
+                        .replace(binding.secondaryActivityFrameLayout.getId(), new SettingsFragment())
+                        .commit();
+            else if (titleId == R.string.crash_logs_fragment_title)
+                getSupportFragmentManager().beginTransaction()
+                        .replace(binding.secondaryActivityFrameLayout.getId(), new CrashLogsViewerFragment())
+                        .commit();
+            else finish();
+        }
     }
 }
