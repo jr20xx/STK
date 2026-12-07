@@ -8,19 +8,9 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
-import com.google.android.material.snackbar.Snackbar;
-import java.util.ArrayList;
 import cu.lt.joe.stk.adapters.crash_log.CrashLogsAdapter;
-import cu.lt.joe.stk.databases.CrashLogsDatabaseHandler;
 import cu.lt.joe.stk.databinding.CrashLogsListViewerLayoutBinding;
-import cu.lt.joe.stk.objects.crash_log.CrashLogDateHeader;
-import cu.lt.joe.stk.objects.crash_log.CrashLogItemCommon;
-import cu.lt.joe.stk.objects.crash_log.CrashLogsByDate;
 import cu.lt.joe.stk.view_models.CrashLogsViewModel;
-import io.reactivex.rxjava3.core.Observable;
-import io.reactivex.rxjava3.core.ObservableOnSubscribe;
-import io.reactivex.rxjava3.disposables.Disposable;
-import io.reactivex.rxjava3.schedulers.Schedulers;
 
 public class CrashLogsViewerFragment extends Fragment
 {
@@ -41,8 +31,13 @@ public class CrashLogsViewerFragment extends Fragment
         super.onViewCreated(view, savedInstanceState);
 
         crashLogsViewModel = new ViewModelProvider(this).get(CrashLogsViewModel.class);
-        crashLogsViewModel.getCrashLogs().observe(getViewLifecycleOwner(), crashLogsWithDatesList ->{
-            if(crashLogsWithDatesList != null && binding.crashLogsViewerRv.getAdapter() == null)
+        crashLogsViewModel.isLoadingCrashLogsData().observe(getViewLifecycleOwner(), isLoadingCrashLogsData -> {
+            binding.loadingProgressIndicator.setVisibility(isLoadingCrashLogsData ? View.VISIBLE : View.GONE);
+            binding.crashLogsViewerRv.setVisibility(isLoadingCrashLogsData ? View.GONE : View.VISIBLE);
+        });
+
+        crashLogsViewModel.getCrashLogs().observe(getViewLifecycleOwner(), crashLogsWithDatesList -> {
+            if (crashLogsWithDatesList != null && binding.crashLogsViewerRv.getAdapter() == null)
                 binding.crashLogsViewerRv.setAdapter(new CrashLogsAdapter(requireContext(), crashLogsWithDatesList));
         });
     }

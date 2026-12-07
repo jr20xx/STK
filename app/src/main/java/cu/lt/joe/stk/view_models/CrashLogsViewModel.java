@@ -18,6 +18,7 @@ import io.reactivex.rxjava3.schedulers.Schedulers;
 public class CrashLogsViewModel extends AndroidViewModel
 {
     private final MutableLiveData<ArrayList<CrashLogItemCommon>> crashLogsArrayMutableLiveData = new MutableLiveData<>();
+    private final MutableLiveData<Boolean> loadingCrashLogsData = new MutableLiveData<>(false);
     private Disposable crashLogsDataLoaderDisposable;
     private boolean loadRequested;
 
@@ -28,6 +29,7 @@ public class CrashLogsViewModel extends AndroidViewModel
 
     private void fillCrashLogsLiveData()
     {
+        loadingCrashLogsData.setValue(true);
         crashLogsDataLoaderDisposable = Observable.create((ObservableOnSubscribe<ArrayList<CrashLogItemCommon>>) emitter -> {
                     ArrayList<CrashLogsByDate> crashLogsByDates = new CrashLogsDatabaseHandler(getApplication()).getCrashLogsGroups();
                     ArrayList<CrashLogItemCommon> crashLogsWithDates = new ArrayList<>();
@@ -44,7 +46,8 @@ public class CrashLogsViewModel extends AndroidViewModel
                 .subscribe(crashLogsWithDates ->
                 {
                     crashLogsArrayMutableLiveData.setValue(crashLogsWithDates);
-                });
+                    loadingCrashLogsData.setValue(false);
+                }, error -> loadingCrashLogsData.setValue(false));
     }
 
     public LiveData<ArrayList<CrashLogItemCommon>> getCrashLogs()
@@ -55,6 +58,11 @@ public class CrashLogsViewModel extends AndroidViewModel
             fillCrashLogsLiveData();
         }
         return crashLogsArrayMutableLiveData;
+    }
+
+    public LiveData<Boolean> isLoadingCrashLogsData()
+    {
+        return loadingCrashLogsData;
     }
 
     @Override
