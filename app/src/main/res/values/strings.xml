@@ -44,10 +44,6 @@
         with user actions.
     </string>
 
-    <string name="recovery_mode_dialog_title">Recovery mode</string>
-    <string name="recovery_mode_dialog_message">An unexpected error occurred and the application had to restart. You may copy the error message to obtain advanced details about the error or simply discard this message. We\'re sorry for all the inconveniences and, after closing this dialog, you may continue using the app as usual</string>
-    <string name="error_message_clipboard_tag">Error message from STK</string>
-
     <string name="home_fragment_menu_title">Home</string>
     <string name="shop_fragment_menu_title">Purchases</string>
     <string name="shop_fragment_title">Packets and plans</string>
