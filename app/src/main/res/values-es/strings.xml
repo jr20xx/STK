@@ -144,4 +144,5 @@
     <string name="crash_log_option_copy_record_label">Copiar registro de error</string>
     <string name="crash_log_option_remove_record_label">Eliminar registro</string>
     <string name="crash_log_removal_dialog_message">¿Está seguro de que desea eliminar este registro de error? Si continúa, el registro seleccionado se eliminará permanentemente</string>
+    <string name="crash_logs_empty_list_description">Cuando ocurra un error crítico en la aplicación, aparecerá aquí</string>
 </resources>

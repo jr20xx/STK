@@ -8,12 +8,33 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
+import androidx.recyclerview.widget.RecyclerView;
 import cu.lt.joe.stk.adapters.crash_log.CrashLogsAdapter;
 import cu.lt.joe.stk.databinding.CrashLogsListViewerLayoutBinding;
 import cu.lt.joe.stk.view_models.CrashLogsViewModel;
 
 public class CrashLogsViewerFragment extends Fragment
 {
+    private final RecyclerView.AdapterDataObserver crashLogsDeletionObserver = new RecyclerView.AdapterDataObserver()
+    {
+        @Override
+        public void onChanged()
+        {
+            showEmptyListPlaceholderIfNeeded();
+        }
+
+        @Override
+        public void onItemRangeInserted(int positionStart, int itemCount)
+        {
+            showEmptyListPlaceholderIfNeeded();
+        }
+
+        @Override
+        public void onItemRangeRemoved(int positionStart, int itemCount)
+        {
+            showEmptyListPlaceholderIfNeeded();
+        }
+    };
     private CrashLogsListViewerLayoutBinding binding;
     private CrashLogsViewModel crashLogsViewModel;
 
@@ -33,19 +54,44 @@ public class CrashLogsViewerFragment extends Fragment
         crashLogsViewModel = new ViewModelProvider(this).get(CrashLogsViewModel.class);
         crashLogsViewModel.isLoadingCrashLogsData().observe(getViewLifecycleOwner(), isLoadingCrashLogsData -> {
             binding.loadingProgressIndicator.setVisibility(isLoadingCrashLogsData ? View.VISIBLE : View.GONE);
-            binding.crashLogsViewerRv.setVisibility(isLoadingCrashLogsData ? View.GONE : View.VISIBLE);
+            if (isLoadingCrashLogsData)
+            {
+                binding.crashLogsViewerRv.setVisibility(View.GONE);
+                binding.emptyListPlaceholderContainer.setVisibility(View.GONE);
+            }
+            else
+                showEmptyListPlaceholderIfNeeded();
         });
 
         crashLogsViewModel.getCrashLogs().observe(getViewLifecycleOwner(), crashLogsWithDatesList -> {
             if (crashLogsWithDatesList != null && binding.crashLogsViewerRv.getAdapter() == null)
-                binding.crashLogsViewerRv.setAdapter(new CrashLogsAdapter(requireContext(), crashLogsWithDatesList));
+            {
+                CrashLogsAdapter crashLogsAdapter = new CrashLogsAdapter(requireContext(), crashLogsWithDatesList);
+                crashLogsAdapter.registerAdapterDataObserver(crashLogsDeletionObserver);
+                binding.crashLogsViewerRv.setAdapter(crashLogsAdapter);
+                showEmptyListPlaceholderIfNeeded();
+            }
         });
+    }
+
+    private void showEmptyListPlaceholderIfNeeded()
+    {
+        if (binding != null && crashLogsViewModel != null && Boolean.FALSE.equals(crashLogsViewModel.isLoadingCrashLogsData().getValue()))
+        {
+            RecyclerView.Adapter<?> currentAdapter = binding.crashLogsViewerRv.getAdapter();
+            boolean isListEmpty = currentAdapter == null || currentAdapter.getItemCount() == 0;
+            binding.emptyListPlaceholderContainer.setVisibility(isListEmpty ? View.VISIBLE : View.GONE);
+            binding.crashLogsViewerRv.setVisibility(isListEmpty ? View.GONE : View.VISIBLE);
+        }
     }
 
     @Override
     public void onDestroyView()
     {
         super.onDestroyView();
+        RecyclerView.Adapter<?> currentAdapter = binding.crashLogsViewerRv.getAdapter();
+        if (currentAdapter != null)
+            currentAdapter.unregisterAdapterDataObserver(crashLogsDeletionObserver);
         binding = null;
     }
 }

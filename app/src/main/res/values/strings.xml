@@ -151,4 +151,5 @@
     <string name="crash_log_option_copy_record_label">Copy crash log</string>
     <string name="crash_log_option_remove_record_label">Remove crash log</string>
     <string name="crash_log_removal_dialog_message">Are you sure that you want to remove this crash log? If you continue, the selected record will be permanently deleted</string>
+    <string name="crash_logs_empty_list_description">When a critical error occurs on the application, you\'ll see it listed here</string>
 </resources>

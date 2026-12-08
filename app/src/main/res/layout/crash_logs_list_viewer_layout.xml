@@ -21,5 +21,33 @@
             android:layout_height="64dp"
             android:layout_centerInParent="true"
             android:indeterminate="true" />
+
+        <LinearLayout
+            android:id="@+id/empty_list_placeholder_container"
+            android:layout_width="256dp"
+            android:layout_height="256dp"
+            android:layout_centerInParent="true"
+            android:layout_margin="10dp"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <ImageView
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:scaleType="centerInside"
+                android:src="@drawable/empty_list_img"
+                app:tint="?colorOnSurface" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:paddingStart="5dp"
+                android:paddingEnd="5dp"
+                android:text="@string/crash_logs_empty_list_description"
+                android:textAppearance="@style/TextAppearance.Material3.BodyMedium"
+                android:textColor="?colorOnSurface" />
+        </LinearLayout>
     </RelativeLayout>
 </layout>
