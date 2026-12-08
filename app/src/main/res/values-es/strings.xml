@@ -125,10 +125,8 @@
     <string name="reverted_call_prefix_selector_description">Seleccionar el prefijo para las llamadas con cobro revertido (en caso de que la opción por defecto no funcione)</string>
 
     <string name="useful_information_section_header">Informaciones útiles</string>
-    <string name="balance_recharge_faq_header">Saldo móvil</string>
-    <string name="balance_recharge_faq_description">Este es un enlace al sitio oficial con las preguntas más frecuentes sobre el saldo móvil</string>
+    <string name="mobile_top_up_faq_header">Saldo móvil</string>
     <string name="mobile_plans_faq_header">Planes</string>
-    <string name="mobile_plans_faq_description">Este es un enlace al sitio oficial con las preguntas más frecuentes sobre los planes móviles</string>
 
     <string name="source_code_label">Código fuente</string>
     <string name="telegram_channel_label">Canal de Telegram</string>

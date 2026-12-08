@@ -132,10 +132,8 @@
     <string name="reverted_call_prefix_selector_description">Choose the prefix for reverted calls (in case the default option doesn\'t work)</string>
 
     <string name="useful_information_section_header">Useful information</string>
-    <string name="balance_recharge_faq_header">Mobile balance</string>
-    <string name="balance_recharge_faq_description">This is a link to the official site with the FAQs about mobile balance</string>
+    <string name="mobile_top_up_faq_header">Mobile balance</string>
     <string name="mobile_plans_faq_header">Plans</string>
-    <string name="mobile_plans_faq_description">This is a link to the official site with the FAQs about mobile plans</string>
 
     <string name="source_code_label">Source code</string>
     <string name="telegram_channel_label">Telegram channel</string>

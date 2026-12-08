@@ -42,7 +42,7 @@ public class AdditionalOptionsFragment extends Fragment
 
         ArrayList<AdditionalOptionsMenuItem> additionalLinks = new ArrayList<>();
         additionalLinks.add(new AdditionalOptionsMenuItem(R.drawable.ic_help,
-                getString(R.string.balance_recharge_faq_header),
+                getString(R.string.mobile_top_up_faq_header),
                 new Intent(Intent.ACTION_VIEW).setData(Uri.parse("https://etecsa.cu/es/preguntas-frecuentes?faq=374"))));
         additionalLinks.add(new AdditionalOptionsMenuItem(R.drawable.ic_help,
                 getString(R.string.mobile_plans_faq_header),
