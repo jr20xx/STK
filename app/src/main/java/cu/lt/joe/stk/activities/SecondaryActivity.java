@@ -2,6 +2,7 @@ package cu.lt.joe.stk.activities;
 
 import android.content.Intent;
 import android.os.Bundle;
+import androidx.activity.OnBackPressedCallback;
 import androidx.annotation.Nullable;
 import androidx.databinding.DataBindingUtil;
 import cu.lt.joe.stk.R;
@@ -21,6 +22,7 @@ public class SecondaryActivity extends BaseActivity
 
         int titleId = getIntent().getIntExtra(Intent.EXTRA_TITLE, R.string.app_name);
         binding.secondaryActivityTitleTv.setText(titleId);
+        binding.backButton.setOnClickListener(v -> finish());
         if (savedInstanceState == null)
         {
             if (titleId == R.string.settings_fragment_title)
