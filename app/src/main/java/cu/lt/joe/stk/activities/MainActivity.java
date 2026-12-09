@@ -1,6 +1,9 @@
 package cu.lt.joe.stk.activities;
 
 import android.os.Bundle;
+import androidx.activity.BackEventCompat;
+import androidx.activity.OnBackPressedCallback;
+import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.databinding.DataBindingUtil;
 import androidx.fragment.app.Fragment;
@@ -15,6 +18,7 @@ import cu.lt.joe.stk.fragments.ShoppingFragment;
 public class MainActivity extends BaseActivity
 {
     private MainLayoutBinding binding;
+    private OnBackPressedCallback onBackPressedCallback;
 
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState)
@@ -26,6 +30,17 @@ public class MainActivity extends BaseActivity
                 new Fragment[]{new MainFragment(), new ShoppingFragment(), new AdditionalOptionsFragment()},
                 getSupportFragmentManager(), getLifecycle()
         ));
+
+        onBackPressedCallback = new OnBackPressedCallback(false)
+        {
+            @Override
+            public void handleOnBackPressed()
+            {
+                binding.bottomNavigationView.setSelectedItemId(R.id.main_fragment_im);
+            }
+        };
+        getOnBackPressedDispatcher().addCallback(this, onBackPressedCallback);
+
         binding.bottomNavigationView.setOnItemSelectedListener(item ->
         {
             if (item.getTitle().toString().equals(getString(R.string.home_fragment_menu_title)))
@@ -57,12 +72,12 @@ public class MainActivity extends BaseActivity
                 {
                     case 0:
                         binding.bottomNavigationView.setSelectedItemId(R.id.main_fragment_im);
+                        onBackPressedCallback.setEnabled(false);
                         break;
                     case 1:
-                        binding.bottomNavigationView.setSelectedItemId(R.id.shopping_fragment_im);
-                        break;
                     case 2:
-                        binding.bottomNavigationView.setSelectedItemId(R.id.more_options_im);
+                        binding.bottomNavigationView.setSelectedItemId(position == 1 ? R.id.shopping_fragment_im : R.id.more_options_im);
+                        onBackPressedCallback.setEnabled(true);
                         break;
                     default:
                         super.onPageSelected(position);
