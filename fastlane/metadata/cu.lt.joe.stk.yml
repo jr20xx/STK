@@ -1,0 +1,8 @@
+AuthorName: 'jr20xx'
+Categories:
+- Connectivity
+- Phone & SMS
+License: 'GPL-3.0-or-later'
+Name: STK
+SourceCode: 'https://github.com/jr20xx/STK'
+Summary: "Simple app to assist users with the access to some of ETECSA's services"
