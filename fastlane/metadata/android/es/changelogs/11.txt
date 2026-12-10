@@ -1,0 +1,10 @@
+- Rediseño de la pantalla inicial.
+- Añadidos campos de texto para introducir números personalizados para llamar con número privado y/o con cobro revertido.
+- Añadido un servicio de accesibilidad para capturar y mostrar el saldo, datos de Internet, conteo de minutos y la cantidad de SMS disponibles. (Beta)
+- Añadida una pantalla para los ajustes de la aplicación.
+- Añadido el soporte para cambiar el idioma de la aplicación desde sus ajustes.
+- Añadido el soporte para cambiar el idioma de la aplicación desde los ajustes del sistema en Android 13 y versiones superiores.
+- Añadido un ajuste para cambiar el prefijo empleado para las llamadas con cobro revertido.
+- Añadida una opción para actualizar el PIN de la SIM desde la aplicación. (Beta)
+- Añadida una actividad para administrar los registros de errores de la aplicación.
+- Añadido un enlace al canal de Telegram de la aplicación.

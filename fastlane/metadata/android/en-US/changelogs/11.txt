@@ -1,0 +1,10 @@
+- Visual redesign of the main screen.
+- Added fields to input custom numbers to dial with private number and/or reverse charge.
+- Added an accessibility service to capture and show the data about balance, Internet data, count of call minutes and number of available SMS. (Beta)
+- Added an application settings screen.
+- Added support to switch the application locale from its settings.
+- Added support to switch the application locale from system settings on Android 13 and above.
+- Added a setting to switch the prefix used for reverted calls.
+- Added an option to update the SIM card PIN from the application. (Beta)
+- Added an activity to manage the crash logs of the application.
+- Added a link to the Telegram channel of the application.
