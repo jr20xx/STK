@@ -1,0 +1,10 @@
+name: Push a release APK to my custom FDroid repo
+
+on:
+    workflow_dispatch:
+
+jobs:
+    build:
+        name: Build and push a release APK
+        uses: jr20xx/apk-builder-workflow/.github/workflows/push_release_apk.yml@main
+        secrets: inherit
