@@ -1,5 +1,6 @@
 - Rediseño de la pantalla inicial.
 - Añadidos campos de texto para introducir números personalizados para llamar con número privado y/o con cobro revertido.
+- Añadido soporte para accesos directos en la pantalla inicial.
 - Añadido un servicio de accesibilidad para capturar y mostrar el saldo, datos de Internet, conteo de minutos y la cantidad de SMS disponibles. (Beta)
 - Añadida una pantalla para los ajustes de la aplicación.
 - Añadido el soporte para cambiar el idioma de la aplicación desde sus ajustes.

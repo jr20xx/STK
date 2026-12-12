@@ -1,5 +1,6 @@
 - Visual redesign of the main screen.
 - Added fields to input custom numbers to dial with private number and/or reverse charge.
+- Added support for home screen shortcuts.
 - Added an accessibility service to capture and show the data about balance, Internet data, count of call minutes and number of available SMS. (Beta)
 - Added an application settings screen.
 - Added support to switch the application locale from its settings.
