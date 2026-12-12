@@ -7,7 +7,6 @@ import android.content.ClipboardManager;
 import android.content.Context;
 import android.content.Intent;
 import android.content.pm.PackageManager;
-import android.content.pm.ServiceInfo;
 import android.net.Uri;
 import android.view.View;
 import android.view.accessibility.AccessibilityEvent;
@@ -20,8 +19,8 @@ import androidx.core.app.ActivityCompat;
 import androidx.fragment.app.Fragment;
 import com.google.android.material.snackbar.Snackbar;
 import com.google.android.material.textfield.TextInputLayout;
+import java.util.Objects;
 import cu.lt.joe.stk.R;
-import cu.lt.joe.stk.accessibility.USSDAccessibilityService;
 import cu.lt.joe.stk.fragments.dialog_fragments.PermissionRequesterDialogFragment;
 
 public class Utils
@@ -54,8 +53,7 @@ public class Utils
     {
         try
         {
-            ((ClipboardManager) context.getSystemService(Context.CLIPBOARD_SERVICE))
-                    .setPrimaryClip(ClipData.newPlainText(title, description));
+            ((ClipboardManager) context.getSystemService(Context.CLIPBOARD_SERVICE)).setPrimaryClip(ClipData.newPlainText(title, description));
         }
         catch (Exception ignored)
         {
@@ -69,7 +67,6 @@ public class Utils
         {
             StringBuilder textBuilder = new StringBuilder();
             appendTextFromAccessibilityNode(source, textBuilder);
-            source.recycle();
             return textBuilder.toString();
         }
         return "";
@@ -85,7 +82,6 @@ public class Utils
             {
                 AccessibilityNodeInfo child = node.getChild(i);
                 appendTextFromAccessibilityNode(child, textBuilder);
-                if (child != null) child.recycle();
             }
         }
     }
@@ -93,11 +89,8 @@ public class Utils
     public static boolean isAccessibilityServiceEnabled(Context context)
     {
         for (AccessibilityServiceInfo serviceInfo : ((AccessibilityManager) context.getSystemService(Context.ACCESSIBILITY_SERVICE)).getEnabledAccessibilityServiceList(AccessibilityServiceInfo.FEEDBACK_GENERIC))
-        {
-            ServiceInfo currentServiceInfo = serviceInfo.getResolveInfo().serviceInfo;
-            if (currentServiceInfo.packageName.equalsIgnoreCase(context.getPackageName()) && currentServiceInfo.name.equalsIgnoreCase(USSDAccessibilityService.class.getName()))
+            if (serviceInfo.getResolveInfo().serviceInfo.packageName.equals(context.getPackageName()))
                 return true;
-        }
         return false;
     }
 
@@ -119,6 +112,6 @@ public class Utils
     public static void clearTextInputLayouts(TextInputLayout... textInputLayouts)
     {
         for (TextInputLayout textInputLayout : textInputLayouts)
-            textInputLayout.getEditText().setText(null);
+            Objects.requireNonNull(textInputLayout.getEditText()).setText(null);
     }
 }
